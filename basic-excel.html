@@ -4,76 +4,626 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#217346">
-<title>Basic Excel | Skill Hub</title>
+<meta name="theme-color" content="#ffffff">
+<title>Skill Hub | Practical Digital Learning</title>
+
 <style>
-:root{--green:#217346;--deep:#185C37;--light:#E2F0E8;--bg:#f6f9f7;--surface:#fff;--text:#17251d;--muted:#68776e;--border:#e2eae5}
-body.dark{--bg:#101a14;--surface:#19251d;--text:#edf5ef;--muted:#a5b6aa;--border:#2b3a30;--light:#203c2b}
+:root{
+ --green:#217346;
+ --deep:#185C37;
+ --dark:#123D27;
+ --pale:#E2F0E8;
+ --text:#17251d;
+ --muted:#6c7b72;
+ --line:#e7ede9;
+ --bg:#ffffff;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:.2s}
+html{scroll-behavior:smooth}
+body{
+ font-family:Inter,Arial,Helvetica,sans-serif;
+ color:var(--text);
+ background:var(--bg);
+ line-height:1.6;
+}
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
-.container{width:min(1120px,92%);margin:auto}
-header{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px}
-.brand img{width:43px;height:43px;object-fit:contain}
-.brand-name{font-size:20px;font-weight:800;line-height:1.2}
-.brand-tag{font-size:9px;letter-spacing:1.3px;color:var(--muted);font-weight:bold}
-.nav-actions{display:flex;gap:9px}
-.nav-btn,.lang-btn{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:bold}
-.nav-btn{width:40px;font-size:17px;padding:0}
-.hero{background:linear-gradient(120deg,#185C37,#217346);color:white;padding:52px 0;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:350px;height:350px;border:55px solid rgba(255,255,255,.07);border-radius:50%;right:-100px;top:-150px}
-.hero-content{position:relative;z-index:1;max-width:760px}
-.free-tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:30px;font-size:11px;font-weight:bold;letter-spacing:1px;margin-bottom:17px}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin-bottom:15px}
-.hero p{font-size:15px;color:#e3f2e8;max-width:650px}
-.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:23px;font-size:12px;color:#e3f2e8}
-main{padding:35px 0 65px}
-.section-heading{margin-bottom:20px}
-.section-heading h2{font-size:23px;margin-bottom:5px}
-.section-heading p{font-size:13px;color:var(--muted)}
-.overview{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:15px;margin-bottom:35px}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:19px}
-.stat-label{font-size:12px;color:var(--muted)}
-.stat-value{font-size:25px;font-weight:800;margin-top:5px}
-.progress-track{height:8px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:13px}
-.progress-fill{height:100%;width:0%;background:var(--green);border-radius:20px;transition:.3s}
-.progress-note{font-size:11px;color:var(--muted);margin-top:7px}
-.course-info{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:38px}
-.info-card{padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
-.info-card h3{font-size:16px;margin-bottom:10px}
-.info-card p{font-size:13px;color:var(--muted)}
-.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.feature{font-size:12px;display:flex;gap:9px;align-items:flex-start}
-.feature-icon{width:25px;height:25px;flex-shrink:0;display:grid;place-items:center;background:var(--light);color:var(--green);border-radius:8px}
-.assessment-note{background:var(--light);border-radius:12px;padding:13px;margin-top:14px;font-size:12px}
-.lesson-list{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.lesson{display:flex;align-items:center;gap:14px;padding:17px;background:var(--surface);border:1px solid var(--border);border-radius:14px;transition:.2s}
-.lesson:hover{border-color:var(--green);transform:translateY(-2px)}
-.lesson-number{width:43px;height:43px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:var(--light);color:var(--green);font-weight:800;font-size:14px}
-.lesson-content{flex:1;min-width:0}
-.lesson-content h3{font-size:13px;margin-bottom:3px}
-.lesson-content p{font-size:11px;color:var(--muted)}
-.lesson-arrow{font-size:20px;color:var(--muted)}
-.lesson.done .lesson-number{background:var(--green);color:white}
-.lesson-status{font-size:10px;color:var(--green);font-weight:bold;margin-top:3px}
-.final-card{margin-top:35px;padding:25px;background:linear-gradient(120deg,#185C37,#217346);color:white;border-radius:18px}
-.final-card h2{font-size:21px;margin-bottom:7px}
-.final-card p{font-size:13px;color:#e3f2e8;max-width:650px}
-.final-card .small-note{font-size:11px;margin-top:12px;color:#d6eadc}
-footer{background:#102f20;color:white;padding:35px 0 20px}
-.footer-top{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-.footer-brand{font-size:21px;font-weight:800}
-.footer-tag{font-size:10px;letter-spacing:1.5px;color:#b8d6c2}
-.footer-text{font-size:12px;color:#c2d5c8;max-width:380px;margin-top:10px}
-.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#d8e7dc}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:25px;padding-top:16px;font-size:11px;color:#b8cbbd;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:700px){.overview{grid-template-columns:1fr 1fr}.overview .stat-card:first-child{grid-column:span 2}.course-info{grid-template-columns:1fr}.lesson-list{grid-template-columns:1fr}.hero{padding:42px 0}}
-@media(max-width:390px){.brand-name{font-size:17px}.brand img{width:36px;height:36px}.feature-list{grid-template-columns:1fr}.lang-btn{padding:8px}}
+.container{width:min(1160px,92%);margin:auto}
+
+/* HEADER */
+header{
+ height:64px;
+ background:#fff;
+ border-bottom:1px solid var(--line);
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+.nav{
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:9px;
+}
+.brand img{
+ width:37px;
+ height:37px;
+ object-fit:contain;
+}
+.brand-name{
+ font-size:19px;
+ font-weight:800;
+ line-height:1.1;
+ letter-spacing:-.5px;
+}
+.brand-tag{
+ font-size:8px;
+ letter-spacing:1.25px;
+ color:#718078;
+ font-weight:800;
+ margin-top:3px;
+}
+.nav-right{
+ display:flex;
+ align-items:center;
+ gap:26px;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:24px;
+ font-size:12px;
+ font-weight:700;
+ color:#405148;
+}
+.nav-links a:hover{color:var(--green)}
+.header-btn{
+ background:var(--green);
+ color:white;
+ padding:9px 15px;
+ border-radius:7px;
+ font-size:11px;
+ font-weight:800;
+ transition:.2s;
+}
+.header-btn:hover{background:var(--deep)}
+.menu-btn{
+ display:none;
+ border:0;
+ background:none;
+ color:var(--deep);
+ font-size:24px;
+}
+
+/* HERO */
+.hero{
+ min-height:365px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ color:white;
+ background:
+ linear-gradient(90deg,rgba(10,48,28,.92),rgba(18,85,47,.68)),
+ url("assets/images/skill-hub-hero.jpg") center/cover no-repeat;
+}
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:760px;
+ padding:55px 0;
+}
+.hero-label{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:800;
+ color:#d6eadc;
+ margin-bottom:17px;
+}
+.hero-label svg{width:17px;height:17px}
+.hero h1{
+ font-size:clamp(34px,5.5vw,57px);
+ line-height:1.1;
+ letter-spacing:-1.5px;
+ max-width:720px;
+ margin-bottom:17px;
+}
+.hero p{
+ font-size:15px;
+ color:#e5f0e8;
+ max-width:620px;
+ margin-bottom:26px;
+}
+.hero-actions{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.btn-primary{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ background:white;
+ color:var(--deep);
+ padding:12px 19px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:800;
+ transition:.2s;
+}
+.btn-primary:hover{background:#e8f3ec;transform:translateY(-2px)}
+.btn-outline{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ border:1px solid rgba(255,255,255,.5);
+ color:white;
+ padding:11px 17px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:700;
+}
+.btn-outline:hover{background:rgba(255,255,255,.12)}
+.hero-decoration{
+ position:absolute;
+ right:8%;
+ top:50%;
+ transform:translateY(-50%);
+ width:270px;
+ height:270px;
+ border:1px solid rgba(255,255,255,.13);
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+}
+.hero-decoration:before,.hero-decoration:after{
+ content:"";
+ position:absolute;
+ border:1px solid rgba(255,255,255,.13);
+ border-radius:50%;
+}
+.hero-decoration:before{width:205px;height:205px}
+.hero-decoration:after{width:140px;height:140px}
+.hero-decoration svg{
+ width:85px;
+ height:85px;
+ color:rgba(255,255,255,.8);
+ position:relative;
+ z-index:1;
+}
+
+/* SECTION GENERAL */
+section{scroll-margin-top:80px}
+.section{padding:67px 0}
+.section-heading{
+ max-width:690px;
+ margin-bottom:32px;
+}
+.eyebrow{
+ color:var(--green);
+ font-size:10px;
+ letter-spacing:1.8px;
+ font-weight:900;
+}
+.section-heading h2{
+ font-size:clamp(25px,3.5vw,34px);
+ line-height:1.2;
+ letter-spacing:-.7px;
+ margin:8px 0 11px;
+}
+.section-heading p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:620px;
+}
+
+/* ABOUT */
+.about-section{background:#fff}
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:55px;
+}
+.about-copy h2{
+ font-size:30px;
+ line-height:1.2;
+ letter-spacing:-.8px;
+ margin:9px 0 16px;
+}
+.about-copy>p{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:13px;
+}
+.about-features{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px;
+ margin-top:23px;
+}
+.about-feature{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ font-size:12px;
+ font-weight:700;
+}
+.feature-icon{
+ width:31px;
+ height:31px;
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+ color:var(--green);
+ background:var(--pale);
+ border-radius:9px;
+}
+.feature-icon svg{width:17px;height:17px}
+.about-visual{
+ min-height:300px;
+ border-radius:17px;
+ background:linear-gradient(145deg,#185C37,#217346);
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.about-visual:before,.about-visual:after{
+ content:"";
+ position:absolute;
+ border:1px solid rgba(255,255,255,.17);
+ border-radius:50%;
+}
+.about-visual:before{width:330px;height:330px}
+.about-visual:after{width:245px;height:245px}
+.about-visual-content{
+ position:relative;
+ z-index:2;
+ text-align:center;
+ color:white;
+}
+.about-visual-content svg{
+ width:65px;
+ height:65px;
+ margin-bottom:12px;
+}
+.about-visual-content h3{font-size:21px}
+.about-visual-content p{
+ font-size:11px;
+ color:#d7eadf;
+ margin-top:5px;
+ letter-spacing:1px;
+}
+
+/* EXPERIENCE LEVELS */
+.levels-section{background:#f6f9f7}
+.levels-heading{
+ text-align:center;
+ max-width:700px;
+ margin:0 auto 35px;
+}
+.levels-heading h2{
+ font-size:clamp(25px,3.5vw,34px);
+ line-height:1.2;
+ margin:9px 0 11px;
+}
+.levels-heading p{
+ font-size:13px;
+ color:var(--muted);
+}
+.level-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:19px;
+ align-items:stretch;
+}
+.level-card{
+ background:#fff;
+ border:1px solid #e4ebe6;
+ border-radius:15px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ transition:.25s;
+ box-shadow:0 5px 18px rgba(20,60,35,.035);
+}
+.level-card:hover{
+ transform:translateY(-5px);
+ border-color:#a8cbb4;
+ box-shadow:0 15px 35px rgba(20,60,35,.09);
+}
+.level-top{padding:21px 21px 14px}
+.level-heading{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:12px;
+}
+.level-icon{
+ width:43px;
+ height:43px;
+ border-radius:12px;
+ background:var(--pale);
+ color:var(--green);
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+}
+.level-icon svg{width:23px;height:23px}
+.level-name{
+ font-size:17px;
+ font-weight:800;
+ line-height:1.2;
+}
+.level-subtitle{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:3px;
+}
+.level-description{
+ color:var(--muted);
+ font-size:12px;
+ min-height:58px;
+}
+.video-frame{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#12251a;
+ position:relative;
+ overflow:hidden;
+}
+.video-frame iframe{
+ width:100%;
+ height:100%;
+ border:0;
+ display:block;
+}
+.video-placeholder{
+ height:100%;
+ width:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ color:white;
+ text-align:center;
+ background:
+ linear-gradient(135deg,rgba(13,49,29,.94),rgba(33,115,70,.85));
+ padding:15px;
+}
+.video-placeholder .play-icon{
+ width:47px;
+ height:47px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:rgba(255,255,255,.17);
+ border:1px solid rgba(255,255,255,.55);
+ margin-bottom:9px;
+}
+.video-placeholder svg{width:20px;height:20px}
+.video-placeholder strong{font-size:12px}
+.video-placeholder span{
+ color:#d5e8db;
+ font-size:10px;
+ margin-top:4px;
+}
+.level-bottom{
+ padding:17px 21px 20px;
+ display:flex;
+ flex-direction:column;
+ flex:1;
+}
+.level-topics{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ margin-bottom:17px;
+}
+.topic{
+ background:#f0f5f1;
+ color:#496252;
+ padding:5px 8px;
+ border-radius:5px;
+ font-size:9px;
+ font-weight:700;
+}
+.level-button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ background:var(--green);
+ color:white;
+ padding:11px 14px;
+ border-radius:7px;
+ font-size:11px;
+ font-weight:800;
+ margin-top:auto;
+ transition:.2s;
+}
+.level-button:hover{background:var(--deep)}
+.level-button svg{width:15px;height:15px}
+.level-note{
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:18px;
+}
+
+/* WHY SKILL HUB */
+.why-section{background:#fff}
+.why-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+.why-card{
+ padding:21px 17px;
+ border:1px solid var(--line);
+ border-radius:12px;
+}
+.why-icon{
+ width:39px;height:39px;
+ display:grid;place-items:center;
+ background:var(--pale);
+ color:var(--green);
+ border-radius:10px;
+ margin-bottom:13px;
+}
+.why-icon svg{width:20px;height:20px}
+.why-card h3{font-size:13px;margin-bottom:6px}
+.why-card p{font-size:11px;color:var(--muted)}
+
+/* CTA */
+.cta-section{
+ background:linear-gradient(120deg,#185C37,#217346);
+ color:white;
+ padding:48px 0;
+ text-align:center;
+}
+.cta-section h2{font-size:27px;margin-bottom:8px}
+.cta-section p{
+ font-size:13px;
+ color:#e0eee4;
+ margin-bottom:20px;
+}
+.cta-section a{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ background:white;
+ color:var(--deep);
+ padding:12px 19px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:800;
+}
+
+/* FOOTER */
+footer{
+ background:#102f20;
+ color:white;
+ padding:39px 0 19px;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.6fr 1fr 1fr;
+ gap:35px;
+}
+.footer-brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.footer-brand img{
+ width:38px;height:38px;
+ object-fit:contain;
+}
+.footer-brand-name{font-size:19px;font-weight:800}
+.footer-tag{
+ color:#b8d6c2;
+ font-size:8px;
+ letter-spacing:1.3px;
+ font-weight:800;
+}
+.footer-description{
+ color:#c2d5c8;
+ font-size:11px;
+ max-width:350px;
+ margin-top:13px;
+}
+footer h3{font-size:12px;margin-bottom:13px}
+.footer-links{display:grid;gap:9px}
+.footer-links a{
+ color:#c2d5c8;
+ font-size:11px;
+}
+.footer-links a:hover{color:white}
+.footer-bottom{
+ border-top:1px solid rgba(255,255,255,.15);
+ margin-top:29px;
+ padding-top:16px;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ color:#b8cbbd;
+ font-size:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .hero-decoration{right:2%;width:210px;height:210px}
+ .hero-decoration:before{width:160px;height:160px}
+ .hero-decoration:after{width:110px;height:110px}
+ .about-grid{gap:30px}
+ .level-grid{gap:12px}
+ .level-top{padding:16px 15px 12px}
+ .level-bottom{padding:14px 15px 16px}
+ .why-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ header{height:59px}
+ .brand img{width:34px;height:34px}
+ .brand-name{font-size:17px}
+ .brand-tag{font-size:7px}
+ .menu-btn{display:block}
+ .nav-right{gap:12px}
+ .nav-links{
+  display:none;
+  position:absolute;
+  left:0;right:0;top:59px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  padding:18px 5%;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:16px;
+ }
+ .nav-links.open{display:flex}
+ .header-btn{padding:8px 11px;font-size:10px}
+ .hero{min-height:340px}
+ .hero-content{padding:43px 0}
+ .hero-decoration{display:none}
+ .hero h1{font-size:37px}
+ .hero p{font-size:13px}
+ .section{padding:51px 0}
+ .about-grid{grid-template-columns:1fr;gap:25px}
+ .about-visual{min-height:220px;grid-row:1}
+ .about-copy h2{font-size:26px}
+ .level-grid{grid-template-columns:1fr;gap:18px}
+ .level-top{padding:19px 19px 13px}
+ .level-bottom{padding:16px 19px 19px}
+ .level-description{min-height:0;margin-bottom:8px}
+ .video-frame{aspect-ratio:16/9}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+ .footer-grid>div:first-child{grid-column:span 2}
+}
+@media(max-width:420px){
+ .hero h1{font-size:33px}
+ .hero-actions{align-items:stretch;flex-direction:column;max-width:220px}
+ .btn-primary,.btn-outline{justify-content:center}
+ .about-features{grid-template-columns:1fr}
+ .why-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .why-card{padding:15px 12px}
+ .footer-grid{grid-template-columns:1fr}
+ .footer-grid>div:first-child{grid-column:auto}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -85,205 +635,472 @@ footer{background:#102f20;color:white;padding:35px 0 20px}
     <div class="brand-tag">PRACTICAL DIGITAL LEARNING</div>
    </div>
   </a>
-  <div class="nav-actions">
-   <button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">CHICHEWA</button>
-   <button class="nav-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Change theme">☾</button>
+
+  <div class="nav-right">
+   <nav class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#levels">Experience Levels</a>
+    <a href="#why-us">Why Skill Hub</a>
+   </nav>
+   <a href="basic-excel.html" class="header-btn">Start Learning</a>
+   <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
   </div>
  </div>
 </header>
 
+<!-- HERO -->
 <section class="hero">
  <div class="container hero-content">
-  <span class="free-tag" data-en="FREE COURSE" data-ny="PHUNZIRO LAULERE">FREE COURSE</span>
-  <h1 data-en="Basic Microsoft Excel" data-ny="Maphunziro Oyambira a Microsoft Excel">Basic Microsoft Excel</h1>
-  <p data-en="Start your Excel journey here. Learn how to use spreadsheets, enter information, perform calculations, organise data and create charts through simple, practical lessons."
-     data-ny="Yambani ulendo wanu wophunzira Excel pano. Phunzirani kugwiritsa ntchito ma spreadsheet, kulemba zambiri, kuwerengera, kukonza deta ndi kupanga ma chart kudzera mu maphunziro osavuta komanso othandiza.">
-   Start your Excel journey here. Learn how to use spreadsheets, enter information, perform calculations, organise data and create charts through simple, practical lessons.
+  <div class="hero-label">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3z"/>
+    <path d="M19 16l1.2 2.8L23 20l-2.8 1.2L19 24l-1.2-2.8L15 20l2.8-1.2L19 16z"/>
+   </svg>
+   PRACTICAL DIGITAL LEARNING
+  </div>
+
+  <h1>Learn Digital Skills. Build Your Confidence.</h1>
+
+  <p>
+   Develop practical skills through structured, easy-to-follow learning
+   experiences. Whether you are starting from zero or improving your
+   existing knowledge, your learning journey starts here.
   </p>
-  <div class="hero-meta">
-   <span>📚 <span data-en="12 lessons" data-ny="Maphunziro 12">12 lessons</span></span>
-   <span>🎯 <span data-en="Beginner level" data-ny="Oyamba kumene">Beginner level</span></span>
-   <span>🆓 <span data-en="100% free" data-ny="Zaulere kwathunthu">100% free</span></span>
+
+  <div class="hero-actions">
+   <a href="#levels" class="btn-primary">
+    Explore Learning Levels
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+     <path d="M5 12h14M13 6l6 6-6 6"/>
+    </svg>
+   </a>
+   <a href="#about" class="btn-outline">Discover Skill Hub</a>
+  </div>
+ </div>
+
+ <div class="hero-decoration">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+   <rect x="3" y="3" width="18" height="18" rx="3"/>
+   <path d="M3 9h18M9 3v18M13 13h4M13 17h4"/>
+  </svg>
+ </div>
+</section>
+
+<!-- ABOUT US: IMMEDIATELY AFTER HERO -->
+<section class="section about-section" id="about">
+ <div class="container about-grid">
+
+  <div class="about-copy">
+   <div class="eyebrow">ABOUT SKILL HUB</div>
+   <h2>Practical Learning for Real-World Skills</h2>
+
+   <p>
+    Skill Hub is a digital learning platform focused on helping people
+    develop useful technology skills through clear explanations,
+    practical demonstrations and guided exercises.
+   </p>
+
+   <p>
+    We believe learning should be accessible, understandable and relevant.
+    That is why our lessons are organised into experience levels, allowing
+    learners to start where they feel comfortable and progress at their
+    own pace.
+   </p>
+
+   <div class="about-features">
+    <div class="about-feature">
+     <span class="feature-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+       <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/>
+       <path d="M4 5.5V21M8 7h8M8 11h8"/>
+      </svg>
+     </span>
+     <span>Structured Lessons</span>
+    </div>
+
+    <div class="about-feature">
+     <span class="feature-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+       <rect x="3" y="4" width="18" height="16" rx="2"/>
+       <path d="m10 9 5 3-5 3z"/>
+      </svg>
+     </span>
+     <span>Video Demonstrations</span>
+    </div>
+
+    <div class="about-feature">
+     <span class="feature-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+       <path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/>
+       <path d="m8.5 12 2.2 2.2 4.8-5"/>
+      </svg>
+     </span>
+     <span>Practical Exercises</span>
+    </div>
+
+    <div class="about-feature">
+     <span class="feature-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+       <path d="M12 3v18M3 12h18"/>
+       <circle cx="12" cy="12" r="9"/>
+      </svg>
+     </span>
+     <span>Learn at Your Pace</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="about-visual">
+   <div class="about-visual-content">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+     <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H21v15H5.5A2.5 2.5 0 0 0 3 20.5z"/>
+     <path d="M3 5.5v15M7 7h10M7 11h10M7 15h6"/>
+    </svg>
+    <h3>Learn. Practise. Grow.</h3>
+    <p>YOUR SKILLS. YOUR JOURNEY.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- EXPERIENCE LEVELS -->
+<section class="section levels-section" id="levels">
+ <div class="container">
+
+  <div class="levels-heading">
+   <div class="eyebrow">CHOOSE YOUR STARTING POINT</div>
+   <h2>What Is Your Experience Level?</h2>
+   <p>
+    Choose the level that best describes your current knowledge.
+    Each learning path includes guided lessons, video explanations,
+    practical activities and assessments.
+   </p>
+  </div>
+
+  <div class="level-grid">
+
+   <!-- BEGINNER -->
+   <article class="level-card">
+    <div class="level-top">
+     <div class="level-heading">
+      <div class="level-icon">
+       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+        <circle cx="12" cy="12" r="7"/>
+        <path d="m9 12 2 2 4-4"/>
+       </svg>
+      </div>
+      <div>
+       <div class="level-name">Beginner</div>
+       <div class="level-subtitle">Start from the basics</div>
+      </div>
+     </div>
+     <p class="level-description">
+      New to Excel or digital tools? This level starts with the fundamentals.
+      No previous experience is required.
+     </p>
+    </div>
+
+    <div class="video-frame" data-video-id="">
+     <div class="video-placeholder">
+      <div class="play-icon">
+       <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z"/>
+       </svg>
+      </div>
+      <strong>Beginner Level Introduction</strong>
+      <span>YouTube introduction video</span>
+     </div>
+    </div>
+
+    <div class="level-bottom">
+     <div class="level-topics">
+      <span class="topic">Excel Basics</span>
+      <span class="topic">Data Entry</span>
+      <span class="topic">Basic Formulas</span>
+     </div>
+     <a href="basic-excel.html" class="level-button">
+      Explore Beginner Course
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+       <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+     </a>
+    </div>
+   </article>
+
+   <!-- INTERMEDIATE -->
+   <article class="level-card">
+    <div class="level-top">
+     <div class="level-heading">
+      <div class="level-icon">
+       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4 19V5M4 19h17"/>
+        <path d="m7 15 4-4 3 2 5-7"/>
+        <circle cx="7" cy="15" r="1"/>
+        <circle cx="11" cy="11" r="1"/>
+        <circle cx="14" cy="13" r="1"/>
+        <circle cx="19" cy="6" r="1"/>
+       </svg>
+      </div>
+      <div>
+       <div class="level-name">Intermediate</div>
+       <div class="level-subtitle">Develop your existing skills</div>
+      </div>
+     </div>
+     <p class="level-description">
+      Already understand the basics? Improve your productivity and learn
+      more advanced spreadsheet techniques.
+     </p>
+    </div>
+
+    <div class="video-frame" data-video-id="">
+     <div class="video-placeholder">
+      <div class="play-icon">
+       <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z"/>
+       </svg>
+      </div>
+      <strong>Intermediate Level Introduction</strong>
+      <span>YouTube introduction video</span>
+     </div>
+    </div>
+
+    <div class="level-bottom">
+     <div class="level-topics">
+      <span class="topic">Advanced Functions</span>
+      <span class="topic">Data Analysis</span>
+      <span class="topic">Pivot Tables</span>
+     </div>
+     <a href="intermediate-excel.html" class="level-button">
+      Explore Intermediate Course
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+       <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+     </a>
+    </div>
+   </article>
+
+   <!-- ADVANCED -->
+   <article class="level-card">
+    <div class="level-top">
+     <div class="level-heading">
+      <div class="level-icon">
+       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>
+        <path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8z"/>
+       </svg>
+      </div>
+      <div>
+       <div class="level-name">Advanced</div>
+       <div class="level-subtitle">Master advanced techniques</div>
+      </div>
+     </div>
+     <p class="level-description">
+      Ready for complex tasks? Develop advanced Excel skills for automation,
+      sophisticated analysis and professional reporting.
+     </p>
+    </div>
+
+    <div class="video-frame" data-video-id="">
+     <div class="video-placeholder">
+      <div class="play-icon">
+       <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z"/>
+       </svg>
+      </div>
+      <strong>Advanced Level Introduction</strong>
+      <span>YouTube introduction video</span>
+     </div>
+    </div>
+
+    <div class="level-bottom">
+     <div class="level-topics">
+      <span class="topic">Power Query</span>
+      <span class="topic">Automation</span>
+      <span class="topic">Advanced Analysis</span>
+     </div>
+     <a href="advanced-excel.html" class="level-button">
+      Explore Advanced Course
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+       <path d="M5 12h14M13 6l6 6-6 6"/>
+      </svg>
+     </a>
+    </div>
+   </article>
+
+  </div>
+
+  <p class="level-note">
+   Not sure where to begin? Start with Beginner and progress as your confidence grows.
+  </p>
+
+ </div>
+</section>
+
+<!-- WHY SKILL HUB -->
+<section class="section why-section" id="why-us">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">THE SKILL HUB EXPERIENCE</div>
+   <h2>Why Learn With Skill Hub?</h2>
+   <p>
+    We focus on helping learners understand concepts and apply what
+    they learn through practical activities.
+   </p>
+  </div>
+
+  <div class="why-grid">
+
+   <div class="why-card">
+    <div class="why-icon">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/>
+      <path d="M4 5.5V21M8 7h8M8 11h8"/>
+     </svg>
+    </div>
+    <h3>Structured Learning</h3>
+    <p>Follow organised lessons that build your knowledge step by step.</p>
+   </div>
+
+   <div class="why-card">
+    <div class="why-icon">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <path d="m10 9 5 3-5 3z"/>
+     </svg>
+    </div>
+    <h3>Video Learning</h3>
+    <p>Understand concepts through visual demonstrations and explanations.</p>
+   </div>
+
+   <div class="why-card">
+    <div class="why-icon">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M8 5h12M8 12h12M8 19h12"/>
+      <path d="m3 5 1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2"/>
+     </svg>
+    </div>
+    <h3>Practical Activities</h3>
+    <p>Practise your skills and apply what you learn to real tasks.</p>
+   </div>
+
+   <div class="why-card">
+    <div class="why-icon">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+     </svg>
+    </div>
+    <h3>Learn at Your Pace</h3>
+    <p>Take your time, revisit lessons and develop confidence as you progress.</p>
+   </div>
+
   </div>
  </div>
 </section>
 
-<main class="container">
- <div class="overview">
-  <div class="stat-card">
-   <div class="stat-label" data-en="YOUR COURSE PROGRESS" data-ny="KUTUKUKA KWANU">YOUR COURSE PROGRESS</div>
-   <div class="stat-value" id="progressPercent">0%</div>
-   <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
-   <div class="progress-note" id="progressText">0 of 12 lessons completed</div>
-  </div>
-  <div class="stat-card">
-   <div class="stat-label" data-en="TOTAL LESSONS" data-ny="MAPHUNZIRO ONSE">TOTAL LESSONS</div>
-   <div class="stat-value">12</div>
-   <div class="progress-note" data-en="Step-by-step learning" data-ny="Kuphunzira pang'onopang'ono">Step-by-step learning</div>
-  </div>
-  <div class="stat-card">
-   <div class="stat-label" data-en="PASS MARK" data-ny="CHIZINDIKIRO CHOPAMBANA">PASS MARK</div>
-   <div class="stat-value">80%</div>
-   <div class="progress-note" data-en="Unlimited assessment attempts" data-ny="Mutha kuyesanso nthawi iliyonse">Unlimited assessment attempts</div>
-  </div>
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+ <div class="container">
+  <h2>Start Building Your Skills Today</h2>
+  <p>Choose your experience level and take the next step in your learning journey.</p>
+  <a href="#levels">
+   Choose Your Learning Level
+   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M5 12h14M13 6l6 6-6 6"/>
+   </svg>
+  </a>
  </div>
+</section>
 
- <div class="section-heading">
-  <h2 data-en="About this course" data-ny="Za maphunzirowa">About this course</h2>
-  <p data-en="Everything you need to know before you begin." data-ny="Zonse zomwe muyenera kudziwa musanayambe.">Everything you need to know before you begin.</p>
- </div>
-
- <div class="course-info">
-  <div class="info-card">
-   <h3 data-en="Learn Excel from the beginning" data-ny="Phunzirani Excel kuyambira pachiyambi">Learn Excel from the beginning</h3>
-   <p data-en="This course is designed for people who are new to Microsoft Excel. You do not need previous Excel experience. Each lesson explains concepts in simple language and guides you through practical examples."
-      data-ny="Maphunzirowa adapangidwa kwa anthu omwe akuyamba kumene kugwiritsa ntchito Microsoft Excel. Simufunikira kukhala ndi chidziwitso choyambirira. Phunziro lililonse limafotokoza zinthu m'njira yosavuta ndipo limakutsogolerani pa zitsanzo zenizeni.">
-    This course is designed for people who are new to Microsoft Excel. You do not need previous Excel experience. Each lesson explains concepts in simple language and guides you through practical examples.
-   </p>
-   <div class="feature-list">
-    <div class="feature"><span class="feature-icon">✓</span><span data-en="Beginner-friendly explanations" data-ny="Mafotokozedwe osavuta kwa oyamba">Beginner-friendly explanations</span></div>
-    <div class="feature"><span class="feature-icon">✓</span><span data-en="Practical examples" data-ny="Zitsanzo zothandiza">Practical examples</span></div>
-    <div class="feature"><span class="feature-icon">✓</span><span data-en="English and Chichewa" data-ny="Chingelezi ndi Chichewa">English and Chichewa</span></div>
-    <div class="feature"><span class="feature-icon">✓</span><span data-en="Video-supported lessons" data-ny="Maphunziro okhala ndi mavidiyo">Video-supported lessons</span></div>
-   </div>
-  </div>
-
-  <div class="info-card">
-   <h3 data-en="How learning works" data-ny="Mmene maphunziro amachitikira">How learning works</h3>
-   <p data-en="Every lesson combines explanations, demonstrations and opportunities to practise what you have learned."
-      data-ny="Phunziro lililonse limaphatikiza mafotokozedwe, zitsanzo zowonetsa komanso mwayi woyeserera zomwe mwaphunzira.">
-    Every lesson combines explanations, demonstrations and opportunities to practise what you have learned.
-   </p>
-   <div class="assessment-note">
-    <strong data-en="Assessment requirements" data-ny="Zofunikira pa mayeso">Assessment requirements</strong>
-    <p style="margin-top:6px" data-en="Complete the lesson exercises and score at least 80% in the lesson assessment to pass. You can retake assessments as many times as needed."
-       data-ny="Malizitsani ntchito zoyeserera ndipo mupeze osachepera 80% pa mayeso a phunziro kuti mupambane. Mutha kubwereza mayeso nthawi zambiri momwe mungafunire.">
-     Complete the lesson exercises and score at least 80% in the lesson assessment to pass. You can retake assessments as many times as needed.
-    </p>
-   </div>
-  </div>
- </div>
-
- <div class="section-heading">
-  <h2 data-en="Our lessons" data-ny="Maphunziro athu">Our lessons</h2>
-  <p data-en="Follow the lessons in order, starting with Lesson 1." data-ny="Tsatirani maphunzirowa motsatira, kuyambira pa Phunziro 1.">Follow the lessons in order, starting with Lesson 1.</p>
- </div>
-
- <div class="lesson-list">
-  <a class="lesson" href="lessons/excel-lesson-01.html" data-lesson="1"><div class="lesson-number">01</div><div class="lesson-content"><h3 data-en="Introduction to Excel" data-ny="Chiyambi cha Excel">Introduction to Excel</h3><p data-en="Understand what Excel is and why people use it." data-ny="Dziwani kuti Excel ndi chiyani komanso chifukwa chake anthu amaigwiritsa ntchito.">Understand what Excel is and why people use it.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-02.html" data-lesson="2"><div class="lesson-number">02</div><div class="lesson-content"><h3 data-en="Understanding the Excel Interface" data-ny="Kumvetsetsa Maonekedwe a Excel">Understanding the Excel Interface</h3><p data-en="Explore the ribbon, toolbar, workbook and worksheet." data-ny="Dziwani ribbon, toolbar, workbook ndi worksheet.">Explore the ribbon, toolbar, workbook and worksheet.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-03.html" data-lesson="3"><div class="lesson-number">03</div><div class="lesson-content"><h3 data-en="Rows, Columns and Cells" data-ny="Mizere, Mizati ndi Maselo">Rows, Columns and Cells</h3><p data-en="Learn how information is organised in Excel." data-ny="Phunzirani mmene zambiri zimakonzedwera mu Excel.">Learn how information is organised in Excel.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-04.html" data-lesson="4"><div class="lesson-number">04</div><div class="lesson-content"><h3 data-en="Entering and Editing Data" data-ny="Kulemba ndi Kusintha Zambiri">Entering and Editing Data</h3><p data-en="Type, edit and delete information in cells." data-ny="Lembani, sinthani ndi kufufuta zambiri m'maselo.">Type, edit and delete information in cells.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-05.html" data-lesson="5"><div class="lesson-number">05</div><div class="lesson-content"><h3 data-en="Formatting Worksheets" data-ny="Kukongoletsa Worksheet">Formatting Worksheets</h3><p data-en="Use fonts, colours, borders and alignment." data-ny="Gwiritsani ntchito mafonti, mitundu, malire ndi kayimidwe ka mawu.">Use fonts, colours, borders and alignment.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-06.html" data-lesson="6"><div class="lesson-number">06</div><div class="lesson-content"><h3 data-en="Basic Excel Formulas" data-ny="Ma Formula Oyambira a Excel">Basic Excel Formulas</h3><p data-en="Perform addition, subtraction, multiplication and division." data-ny="Phunzirani kuphatikiza, kuchotsa, kuchulukitsa ndi kugawa.">Perform addition, subtraction, multiplication and division.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-07.html" data-lesson="7"><div class="lesson-number">07</div><div class="lesson-content"><h3 data-en="Essential Excel Functions" data-ny="Ma Function Ofunika a Excel">Essential Excel Functions</h3><p data-en="Use SUM, AVERAGE, MIN and MAX." data-ny="Gwiritsani ntchito SUM, AVERAGE, MIN ndi MAX.">Use SUM, AVERAGE, MIN and MAX.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-08.html" data-lesson="8"><div class="lesson-number">08</div><div class="lesson-content"><h3 data-en="Working with Worksheets" data-ny="Kugwiritsa Ntchito Ma Worksheet">Working with Worksheets</h3><p data-en="Create, rename and delete worksheets." data-ny="Pangani, sinthani mayina ndi kufufuta ma worksheet.">Create, rename and delete worksheets.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-09.html" data-lesson="9"><div class="lesson-number">09</div><div class="lesson-content"><h3 data-en="Sorting and Filtering Data" data-ny="Kusanja ndi Kusefa Zambiri">Sorting and Filtering Data</h3><p data-en="Organise information and find what you need." data-ny="Konzani zambiri ndikupeza zomwe mukufuna.">Organise information and find what you need.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-10.html" data-lesson="10"><div class="lesson-number">10</div><div class="lesson-content"><h3 data-en="Creating Basic Charts" data-ny="Kupanga Ma Chart Oyambira">Creating Basic Charts</h3><p data-en="Present information visually using charts." data-ny="Onetsani zambiri pogwiritsa ntchito ma chart.">Present information visually using charts.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-11.html" data-lesson="11"><div class="lesson-number">11</div><div class="lesson-content"><h3 data-en="Saving and Printing Workbooks" data-ny="Kusunga ndi Kusindikiza Ma Workbook">Saving and Printing Workbooks</h3><p data-en="Save, open and print your Excel files." data-ny="Sungani, tsegulani ndi kusindikiza mafayilo anu a Excel.">Save, open and print your Excel files.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
-
-  <a class="lesson" href="lessons/excel-lesson-12.html" data-lesson="12"><div class="lesson-number">12</div><div class="lesson-content"><h3 data-en="Essential Excel Shortcuts" data-ny="Njira Zachidule Zofunika mu Excel">Essential Excel Shortcuts</h3><p data-en="Work faster using useful keyboard shortcuts." data-ny="Gwirani ntchito mofulumira pogwiritsa ntchito njira zachidule za kiyibodi.">Work faster using useful keyboard shortcuts.</p><div class="lesson-status"></div></div><span class="lesson-arrow">›</span></a>
- </div>
-
- <div class="final-card">
-  <h2 data-en="Ready to start learning?" data-ny="Mwakonzeka kuyamba kuphunzira?">Ready to start learning?</h2>
-  <p data-en="Begin with the first lesson and build your Excel skills one step at a time. Your learning journey starts here."
-     data-ny="Yambani ndi phunziro loyamba ndipo limbikitsani luso lanu la Excel pang'onopang'ono. Ulendo wanu wophunzira ukuyambira pano.">
-   Begin with the first lesson and build your Excel skills one step at a time. Your learning journey starts here.
-  </p>
-  <p class="small-note" data-en="This course is free. No subscription or payment is required." data-ny="Maphunzirowa ndi aulere. Palibe ndalama kapena kulembetsa zolipirira zomwe zikufunika.">This course is free. No subscription or payment is required.</p>
- </div>
-</main>
-
+<!-- FOOTER -->
 <footer>
  <div class="container">
-  <div class="footer-top">
+  <div class="footer-grid">
+
    <div>
-    <div class="footer-brand">Skill Hub</div>
-    <div class="footer-tag">PRACTICAL DIGITAL LEARNING</div>
-    <p class="footer-text" data-en="Making practical digital skills accessible through simple, structured and engaging learning experiences."
-       data-ny="Kupangitsa kuti anthu ambiri athe kuphunzira luso la digito kudzera m'maphunziro osavuta komanso othandiza.">
-     Making practical digital skills accessible through simple, structured and engaging learning experiences.
+    <div class="footer-brand">
+     <img src="assets/images/skill-hub-logo.png" alt="Skill Hub Logo">
+     <div>
+      <div class="footer-brand-name">Skill Hub</div>
+      <div class="footer-tag">PRACTICAL DIGITAL LEARNING</div>
+     </div>
+    </div>
+    <p class="footer-description">
+     Making practical digital skills accessible through simple,
+     structured and engaging learning experiences.
     </p>
    </div>
-   <div class="footer-links">
-    <a href="index.html" data-en="Home" data-ny="Kunyumba">Home</a>
-    <a href="basic-excel.html" data-en="Basic Excel" data-ny="Excel Yoyambira">Basic Excel</a>
+
+   <div>
+    <h3>Explore</h3>
+    <div class="footer-links">
+     <a href="index.html">Home</a>
+     <a href="#about">About Us</a>
+     <a href="#levels">Experience Levels</a>
+     <a href="#why-us">Why Skill Hub</a>
+    </div>
    </div>
+
+   <div>
+    <h3>Learning Paths</h3>
+    <div class="footer-links">
+     <a href="basic-excel.html">Beginner</a>
+     <a href="intermediate-excel.html">Intermediate</a>
+     <a href="advanced-excel.html">Advanced</a>
+    </div>
+   </div>
+
   </div>
+
   <div class="footer-bottom">
    <span>© <span id="year"></span> Skill Hub. All rights reserved.</span>
-   <span data-en="Learn. Practise. Grow." data-ny="Phunzirani. Yeserani. Pita Patsogolo.">Learn. Practise. Grow.</span>
+   <span>Learn. Practise. Grow.</span>
   </div>
  </div>
 </footer>
 
 <script>
-let currentLanguage=localStorage.getItem("skillhub-language")||"en";
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("open");
+}
 
-function toggleLanguage(){
- currentLanguage=currentLanguage==="en"?"ny":"en";
- localStorage.setItem("skillhub-language",currentLanguage);
- applyLanguage();
-}
-function applyLanguage(){
- document.documentElement.lang=currentLanguage==="en"?"en":"ny";
- document.querySelectorAll("[data-en][data-ny]").forEach(element=>{
-  element.textContent=element.dataset[currentLanguage];
+document.querySelectorAll("#navLinks a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("open");
  });
- document.getElementById("languageBtn").textContent=currentLanguage==="en"?"CHICHEWA":"ENGLISH";
- updateProgress();
-}
-function toggleTheme(){
- document.body.classList.toggle("dark");
- const dark=document.body.classList.contains("dark");
- localStorage.setItem("skillhub-theme",dark?"dark":"light");
- document.getElementById("themeBtn").textContent=dark?"☀":"☾";
-}
-function loadTheme(){
- if(localStorage.getItem("skillhub-theme")==="dark"){
-  document.body.classList.add("dark");
-  document.getElementById("themeBtn").textContent="☀";
- }
-}
-function getCompletedLessons(){
- try{return JSON.parse(localStorage.getItem("skillhub-excel-completed")||"[]")}
- catch(error){return []}
-}
-function updateProgress(){
- const completed=getCompletedLessons();
- const total=completed.length;
- const percentage=Math.round((total/12)*100);
- document.getElementById("progressPercent").textContent=percentage+"%";
- document.getElementById("progressBar").style.width=percentage+"%";
- document.getElementById("progressText").textContent=currentLanguage==="en"
-  ?`${total} of 12 lessons completed`
-  :`Maphunziro ${total} mwa 12 amalizidwa`;
- document.querySelectorAll(".lesson").forEach(lesson=>{
-  const number=Number(lesson.dataset.lesson);
-  const status=lesson.querySelector(".lesson-status");
-  if(completed.includes(number)){
-   lesson.classList.add("done");
-   status.textContent=currentLanguage==="en"?"✓ Completed":"✓ Amalizidwa";
-  }else{
-   lesson.classList.remove("done");
-   status.textContent="";
-  }
- });
-}
+});
+
 document.getElementById("year").textContent=new Date().getFullYear();
-loadTheme();
-applyLanguage();
+
+/*
+  YOUTUBE VIDEO SETUP
+
+  Add the YouTube video ID to each video-frame below.
+  Example:
+  data-video-id="dQw4w9WgXcQ"
+
+  The ID is the part after "v=" in a YouTube video URL.
+  Example URL:
+  https://www.youtube.com/watch?v=dQw4w9WgXcQ
+*/
+
+document.querySelectorAll(".video-frame").forEach(frame=>{
+ const videoId=frame.dataset.videoId.trim();
+
+ if(videoId && videoId!=="YOUR_VIDEO_ID"){
+  const iframe=document.createElement("iframe");
+  iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId);
+  iframe.title="Skill Hub learning level introduction";
+  iframe.loading="lazy";
+  iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen=true;
+  frame.replaceChildren(iframe);
+ }
+});
 </script>
+
 </body>
 </html>
